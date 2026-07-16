@@ -89,6 +89,14 @@ toggleComparisonBtn.addEventListener("click", () => {
   toggleComparisonBtn.classList.toggle("active", lightCurve.showComparison);
 });
 
+const mobileCurveToggle = document.getElementById("mobile-curve-toggle");
+if (mobileCurveToggle) {
+  mobileCurveToggle.addEventListener("click", () => {
+    document.querySelector(".lightcurve-panel").classList.toggle("visible");
+    mobileCurveToggle.classList.toggle("active");
+  });
+}
+
 function resetSimulation() {
   particles.reset();
   explosion.reset();

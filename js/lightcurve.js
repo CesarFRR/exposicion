@@ -34,14 +34,14 @@ export class LightCurve {
     this.svg.appendChild(yAxis);
 
     // Labels
-    this.addText("Luminosidad relativa", 14, height / 2, -90, "rgba(200,220,255,0.7)", "10px");
-    this.addText("Tiempo (días)", width / 2, height - 4, 0, "rgba(200,220,255,0.7)", "10px");
+    this.addText("Luminosidad relativa", 16, height / 2, -90, "rgba(200,220,255,0.7)", "12px");
+    this.addText("Tiempo (días)", width / 2, height - 2, 0, "rgba(200,220,255,0.7)", "12px");
 
     // X ticks
     for (let i = 0; i <= 4; i++) {
       const days = i * 50;
       const x = padding.left + (plotW * i) / 4;
-      this.addText(days.toString(), x, height - padding.bottom + 14, 0, "rgba(180,200,230,0.7)", "9px");
+      this.addText(days.toString(), x, height - padding.bottom + 16, 0, "rgba(180,200,230,0.7)", "11px");
     }
 
     // Curves
@@ -97,7 +97,7 @@ export class LightCurve {
     rect.setAttribute("height", 10);
     rect.setAttribute("fill", color);
     this.svg.appendChild(rect);
-    this.addText(label, x + 22, y + 9, 0, "rgba(200,220,255,0.85)", "9px");
+    this.addText(label, x + 24, y + 10, 0, "rgba(200,220,255,0.85)", "11px");
   }
 
   mapX(t) {
