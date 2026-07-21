@@ -6,6 +6,7 @@ import { LightCurve } from "./lightcurve.js";
 import { updateHud } from "./hud.js";
 import { updateCaption } from "./captions.js";
 import { getPhaseAt, lerp, easeInOut, easeOutCubic, easeInCubic, TOTAL_DURATION } from "./phases.js";
+import { createStarfield, createGalaxies } from "./shared/background.js";
 
 const canvas = document.getElementById("space-canvas");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
@@ -18,33 +19,16 @@ scene.fog = new THREE.FogExp2(0x05070a, 0.012);
 const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.position.set(0, 0, 18);
 
-// Starfield background
-function createStarfield() {
-  const count = 2000;
-  const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    const r = 40 + Math.random() * 80;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    pos[i * 3 + 2] = r * Math.cos(phi);
-  }
-  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({
-    color: 0xffffff,
-    size: 0.12,
-    transparent: true,
-    opacity: 0.7
-  });
-  return new THREE.Points(geo, mat);
-}
-scene.add(createStarfield());
+// Mobile viewport adjustment group
+const worldGroup = new THREE.Group();
+scene.add(worldGroup);
 
-const star = new Star(scene);
-const particles = new ParticleManager(scene);
-const explosion = new Explosion(scene);
+createStarfield(worldGroup, 2500);
+createGalaxies(worldGroup, 24);
+
+const star = new Star(worldGroup);
+const particles = new ParticleManager(worldGroup);
+const explosion = new Explosion(worldGroup);
 const lightCurve = new LightCurve("lightcurve-svg");
 
 let globalProgress = 0;
@@ -107,10 +91,36 @@ function resetSimulation() {
   camera.position.set(0, 0, 18);
 }
 
+// Adjust star position/scale for mobile viewports so the UI doesn't hide it
+function adjustViewport() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const aspect = w / h;
+
+  if (w <= 600) {
+    // Small phones: shift scene up and scale it up a bit
+    worldGroup.position.y = 2.2;
+    worldGroup.scale.setScalar(aspect < 0.55 ? 1.25 : 1.15);
+  } else if (w <= 768) {
+    // Tablets / large phones
+    worldGroup.position.y = 1.6;
+    worldGroup.scale.setScalar(1.08);
+  } else if (w <= 1024) {
+    // Small laptops / tablets landscape
+    worldGroup.position.y = 0.6;
+    worldGroup.scale.setScalar(1.02);
+  } else {
+    // Desktop: default
+    worldGroup.position.y = 0;
+    worldGroup.scale.setScalar(1);
+  }
+}
+
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  adjustViewport();
 });
 
 function computeHudValues(phase, local) {
@@ -272,4 +282,5 @@ function animate() {
 
 resetSimulation();
 updateCaption("equilibrium");
+adjustViewport();
 animate();

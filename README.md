@@ -1,6 +1,24 @@
-# Supernova de Inestabilidad de Pares
+# Animaciones de muerte estelar
 
-Animación interactiva educativa de una **supernova de inestabilidad de pares** (Pair-Instability Supernova, PISn). Muestra la secuencia física completa: equilibrio de una estrella supermasiva, producción de pares electrón–positrón, colapso por pérdida de presión de radiación, fuga termonuclear, explosión total sin remanente y expansión del remanente nebular con su curva de luz.
+Animaciones interactivas educativas sobre la muerte de las estrellas, con la misma UI y estructura.
+
+## 1. Supernova de Inestabilidad de Pares (`index.html`)
+
+Muestra la secuencia física completa: equilibrio de una estrella supermasiva (130–250 M☉), producción de pares electrón–positrón, colapso por pérdida de presión de radiación, fuga termonuclear, explosión total sin remanente y expansión del remanente nebular con su curva de luz.
+
+## 2. De Gigante Roja a Enana Blanca (`enana-blanca.html`)
+
+Muerte tranquila de una estrella como el Sol (<8 M☉). **No es una supernova**: secuencia principal → gigante roja → flash de helio → rama asintótica gigante (AGB) → nebulosa planetaria → enana blanca que se enfría. Incluye el track de luminosidad vs edad (log-log) con la curva de enfriamiento tipo Mestel.
+
+## 3. Supernova que deja un Agujero Negro (`agujero-negro.html`)
+
+Supernova de colapso de núcleo de una estrella >25–40 M☉: supergigante roja → estructura de cebolla (H, He, C, Ne/O, Si, Fe) → colapso del núcleo de hierro con ráfaga de ~10⁵⁸ neutrinos → explosión con fallback → formación del agujero negro → disco de acreción con jets relativistas.
+
+**Trucos visuales de la comunidad usados (sin raytracing):**
+- **Falso lensing**: shader de post-procesamiento 2D de distorsión radial (1 operación por píxel) que imita el anillo de Einstein.
+- **Disco doblado por geometría**: semianillo trasero con vértices elevados (vertex trick) para el look de Interstellar.
+- **Doppler beaming**: un lado del disco brilla más, como en la física real.
+- Curva de luz: hipernova tipo colapsar (SN 1998bw) vs SN II-P vs supernova fallida.
 
 ## Características
 
@@ -51,17 +69,24 @@ git push -u origin main
 
 ```
 exposicion/
-├── index.html
-├── css/style.css
-├── js/
-│   ├── main.js
-│   ├── phases.js
-│   ├── star.js
-│   ├── particles.js
-│   ├── explosion.js
-│   ├── lightcurve.js
-│   ├── hud.js
-│   └── captions.js
+├── index.html            # Supernova de inestabilidad de pares
+├── enana-blanca.html     # Gigante roja → nebulosa planetaria → enana blanca
+├── agujero-negro.html    # Colapso de núcleo → agujero negro + disco
+├── css/style.css         # UI compartida
+├── js/                   # Módulos de la animación PISn
+│   ├── main.js ... captions.js
+│   ├── wb/               # Módulos de la animación enana blanca
+│   │   └── main-wb.js ... captions-wb.js
+│   └── bh/               # Módulos de la animación agujero negro
+│       ├── main-bh.js
+│       ├── blackhole.js  # horizonte, anillo de fotones, disco doblado, jets
+│       ├── lensing.js    # falso lensing (shader de distorsión radial 2D)
+│       ├── star-bh.js    # supergigante + capas de cebolla
+│       ├── particles-bh.js # neutrinos, eyección, fallback, acreción
+│       ├── lightcurve-bh.js
+│       ├── hud-bh.js
+│       ├── phases-bh.js
+│       └── captions-bh.js
 └── README.md
 ```
 

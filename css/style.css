@@ -251,6 +251,35 @@ html, body {
 .dot.electron { background: var(--electron); }
 .dot.positron { background: var(--positron); }
 .dot.nickel { background: var(--nickel); }
+.dot.wind { background: #ff7744; }
+.dot.halpha { background: #ff3355; box-shadow: 0 0 8px #ff3355; }
+.dot.oiii { background: #33ff99; box-shadow: 0 0 8px #33ff99; }
+.dot.uv { background: #99ccff; box-shadow: 0 0 8px #99ccff; }
+.dot.neutrino { background: #aaffee; box-shadow: 0 0 8px #aaffee; }
+.dot.ejecta { background: #ff8844; }
+.dot.accretion { background: #ffdd44; }
+.dot.jet { background: #aaccff; box-shadow: 0 0 8px #aaccff; }
+
+.nav-link {
+  position: absolute;
+  right: 1.75rem;
+  top: 1.1rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  background: rgba(10, 16, 28, 0.6);
+  pointer-events: auto;
+  transition: all 0.15s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(79, 172, 254, 0.3);
+}
 
 .controls {
   position: fixed;
